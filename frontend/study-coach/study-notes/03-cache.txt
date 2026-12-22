@@ -1,0 +1,3 @@
+A cache stores data for later reuse.
+Time to live (TTL) controls how long a cached value may be reused.
+This note does not specify a default TTL value.
