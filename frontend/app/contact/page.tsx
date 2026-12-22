@@ -1,5 +1,18 @@
-import PagePlaceholder from "@/components/layout/PagePlaceholder";
+import type { Metadata } from "next";
+import { profile } from "@/lib/portfolio";
+import styles from "@/components/portfolio/PortfolioHome.module.css";
+
+export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
-  return <PagePlaceholder eyebrow="Start a conversation" title="Contact" description="A future home for contact information and an accessible contact form." nextStep="Add preferred contact channels and the finished form in a later milestone." />;
+  return (
+    <section className={styles.simplePage}>
+      <p className={styles.eyebrow}>Contact</p>
+      <h1>Connect with me</h1>
+      <div className={styles.heroActions}>
+        <a className={styles.primaryAction} href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a className={styles.textAction} href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  );
 }

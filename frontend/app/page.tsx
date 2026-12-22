@@ -1,44 +1,31 @@
-import Link from "next/link";
-
-const sections = [
-  { href: "/chat", title: "AI Guide", description: "Ask questions in a live conversation" },
-  { href: "/projects", title: "Projects", description: "Work and case studies" },
-  { href: "/experience", title: "Experience", description: "Roles and skills" },
-  { href: "/about", title: "About", description: "Background and interests" },
-  { href: "/contact", title: "Contact", description: "Ways to get in touch" },
-] as const;
+import OrbitArtwork from "@/components/portfolio/OrbitArtwork";
+import ProjectCard from "@/components/portfolio/ProjectCard";
+import { personalProjects, profile } from "@/lib/portfolio";
+import styles from "@/components/portfolio/PortfolioHome.module.css";
 
 export default function HomePage() {
   return (
-    <>
-      <section className="page-card hero">
-        <span className="eyebrow">Frontend AI Engineering · Capstone</span>
-        <h1>Explore the work. Ask as you go.</h1>
-        <p className="lede">
-          This portfolio is taking shape. Explore its pages or chat with the AI
-          guide about what is here and how it was built.
-        </p>
-        <Link className="button-link" href="/chat">Open AI guide <span aria-hidden="true">→</span></Link>
-      </section>
-
-      <section className="route-section" aria-labelledby="route-heading">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">Site map</span>
-            <h2 id="route-heading">Explore the screens</h2>
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}><span className={styles.statusDot} /> Personal portfolio</p>
+          <h1 id="home-title">John Paul<br />Jacob<span className={styles.period}>.</span></h1>
+          <p className={styles.intro}>I build practical apps for everyday life.</p>
+          <div className={styles.heroActions}>
+            <a className={styles.primaryAction} href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+            <a className={styles.textAction} href={profile.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <p>Start with the guide or browse a section.</p>
         </div>
-        <div className="route-grid">
-          {sections.map((section) => (
-            <Link className="route-card" href={section.href} key={section.href}>
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          ))}
+        <OrbitArtwork />
+      </section>
+      <section id="work" className={styles.work} aria-labelledby="work-title">
+        <div className={styles.workHeading}>
+          <h2 id="work-title">Personal projects</h2>
+        </div>
+        <div className={styles.projectGrid}>
+          {personalProjects.map(project => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </section>
-    </>
+    </div>
   );
 }

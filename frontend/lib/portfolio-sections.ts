@@ -1,10 +1,12 @@
+import { personalProjects } from "./portfolio";
+
 export const portfolioSections = [
-  { section: "home", title: "Home", href: "/", summary: "Introduction and links to every main screen.", status: "Published" },
-  { section: "projects", title: "Projects", href: "/projects", summary: "A project list with a routed sample detail page. Case studies are still being prepared.", status: "In progress" },
-  { section: "sample project", title: "Sample project", href: "/projects/sample-project", summary: "A working project detail route with a placeholder for the brief and outcomes.", status: "In progress" },
+  { section: "home", title: "Home", href: "/", summary: "John Paul Jacob's portfolio and personal projects.", status: "Published" },
+  { section: "projects", title: "Projects", href: "/projects", summary: "Personal projects in development, including Kasundo, Streako, and Gohan.", status: "Published" },
+  ...personalProjects.map(project => ({ section: project.slug, title: project.name, href: `/projects/${project.slug}`, summary: project.description, status: "In progress" as const })),
   { section: "experience", title: "Experience", href: "/experience", summary: "A placeholder for roles, skills, and a future timeline.", status: "In progress" },
-  { section: "about", title: "About", href: "/about", summary: "A placeholder for background and interests.", status: "In progress" },
-  { section: "contact", title: "Contact", href: "/contact", summary: "A placeholder for contact details and a future form.", status: "In progress" },
+  { section: "about", title: "About", href: "/about", summary: "An introduction to John Paul Jacob and his personal projects.", status: "Published" },
+  { section: "contact", title: "Contact", href: "/contact", summary: "Connect with John Paul Jacob on LinkedIn or GitHub.", status: "Published" },
   { section: "ai guide", title: "AI Guide", href: "/chat", summary: "Ask questions about the published portfolio in a live chat.", status: "Published" },
 ] as const;
 

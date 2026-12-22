@@ -1,0 +1,170 @@
+.home, .listPage, .simplePage, .detailPage {
+  --ink: #20251e;
+  --subtle: #5e655b;
+  --lime: #c6f45b;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: 0.25rem 0 clamp(2.4rem, 4.5vw, 4rem);
+}
+
+.heroCopy { animation: enter 0.65s ease both; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.35rem;
+  color: var(--subtle);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.statusDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #6a9034;
+  box-shadow: 0 0 0 4px #e2edcf;
+}
+.hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(4.1rem, 8.4vw, 7.5rem);
+  font-weight: 680;
+  letter-spacing: -0.085em;
+  line-height: 0.91;
+}
+.period { color: #739a32; }
+.intro {
+  max-width: 29rem;
+  margin: 1.6rem 0 0;
+  color: var(--subtle);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 1.85rem; }
+.primaryAction, .textAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.primaryAction {
+  min-height: 3.1rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  background: var(--ink);
+  color: white;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.primaryAction span { color: var(--lime); font-size: 1.1rem; transition: transform 180ms ease; }
+.primaryAction:hover { background: #35422c; transform: translateY(-2px); }
+.primaryAction:hover span { transform: translateY(3px); }
+.textAction { color: var(--ink); }
+.textAction span { color: #65842f; transition: transform 180ms ease; }
+.textAction:hover span { transform: translate(2px, -2px); }
+
+.orbitPanel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.37;
+  border: 1px solid #343d2d;
+  border-radius: 1.25rem;
+  background-color: #222820;
+  background-image:
+    radial-gradient(ellipse at 48% 46%, rgba(93, 112, 70, 0.31), transparent 68%),
+    linear-gradient(rgba(200, 222, 167, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 222, 167, 0.075) 1px, transparent 1px);
+  background-size: auto, 30px 30px, 30px 30px;
+  animation: enter 0.8s 0.12s ease both;
+}
+.orbitFloat { width: 100%; height: 100%; animation: float 8s ease-in-out infinite; }
+.orbitSvg { display: block; width: 100%; height: 100%; }
+.cornerTop, .cornerBottom {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.cornerTop { top: 16px; left: 16px; border-top: 1px solid #a1b286; border-left: 1px solid #a1b286; }
+.cornerBottom { bottom: 16px; right: 16px; border-bottom: 1px solid #a1b286; border-right: 1px solid #a1b286; }
+
+.work { border-top: 1px solid var(--border); padding-top: clamp(1.7rem, 3vw, 2.5rem); scroll-margin-top: 1.5rem; }
+.workHeading { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 1.3rem; }
+.workHeading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.06em; font-weight: 670; }
+.projectGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.85rem, 2vw, 1.5rem); }
+.projectCard {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.05rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.projectCard:hover { transform: translateY(-5px); border-color: #a4ae98; box-shadow: 0 12px 24px #28321c10; }
+.projectArt { position: relative; overflow: hidden; aspect-ratio: 2; }
+.kasundo { background: #e5dfff; color: #6754a7; }
+.streako { background: #ffe3cd; color: #a95a39; }
+.gohan { background: #dce9d2; color: #56744d; }
+.projectIllustration { display: block; width: 100%; height: 100%; transition: transform 300ms ease; }
+.projectCard:hover .projectIllustration { transform: scale(1.045); }
+.cardContent { padding: 1.1rem 1.2rem 1.2rem; }
+.cardTitle { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cardTitle h3 { margin: 0; font-size: 1.3rem; font-weight: 670; line-height: 1.2; letter-spacing: -0.045em; }
+.cardArrow { color: var(--subtle); font-size: 1.15rem; transition: transform 180ms ease, color 180ms ease; }
+.projectCard:hover .cardArrow { color: var(--ink); transform: translate(3px, -3px); }
+.cardContent p { margin: 0.35rem 0 0; color: var(--subtle); font-size: 0.92rem; line-height: 1.45; }
+
+.listPage, .simplePage, .detailPage { padding-block: 1rem 2rem; }
+.listPage h1, .simplePage h1, .detailHeading h1 {
+  margin: 0 0 1.8rem;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+.simplePage { max-width: 44rem; min-height: 45vh; }
+.simplePage h1, .detailHeading h1 { margin-bottom: 0; }
+.detailPage { max-width: 52rem; margin-inline: auto; }
+.backLink { color: var(--muted); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.backLink:hover { color: var(--foreground); }
+.detailHeading { margin-block: 2.2rem; }
+.detailPage .projectArt { border-radius: 1.1rem; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+
+@media (max-width: 800px) {
+  .hero { gap: 1.75rem; }
+  .hero h1 { font-size: clamp(3.6rem, 8.4vw, 5.7rem); }
+}
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; gap: 1.8rem; padding: 0.75rem 0 2.7rem; }
+  .hero h1 { font-size: clamp(4rem, 16vw, 6rem); }
+  .eyebrow { margin-bottom: 1rem; }
+  .intro { margin-top: 1.1rem; }
+  .heroActions { margin-top: 1.2rem; }
+  .orbitPanel { aspect-ratio: 1.75; border-radius: 1rem; }
+  .orbitFloat { position: absolute; inset: -12% 0; height: 124%; }
+  .projectGrid { grid-template-columns: 1fr; }
+  .projectArt { aspect-ratio: 2.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroCopy, .orbitPanel, .orbitFloat { animation: none; }
+  .primaryAction, .primaryAction span, .textAction span, .projectCard, .projectIllustration, .cardArrow { transition: none; }
+  .projectCard:hover, .primaryAction:hover, .projectCard:hover .projectIllustration, .projectCard:hover .cardArrow { transform: none; }
+}

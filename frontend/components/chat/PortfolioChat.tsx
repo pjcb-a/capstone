@@ -205,7 +205,7 @@ export default function PortfolioChat() {
       <div className="chat-intro">
         <div>
           <span className="eyebrow">Ask the portfolio</span>
-          <h1 id="chat-title">A conversation with JP.DEV</h1>
+          <h1 id="chat-title">Portfolio guide</h1>
           <p>Explore the site, ask how it was built, and find the right page. The guide answers from what is published here.</p>
         </div>
         {messages.length > 0 && (

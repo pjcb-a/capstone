@@ -7,7 +7,7 @@ const sectionInputSchema = z.object({
 });
 
 export const getPortfolioSection = tool({
-  description: "Look up an actual route in the JP.DEV portfolio and return its title, link, publication status, and summary. Use this when a visitor asks where a section is or what is currently on it, including when the requested section might not exist.",
+  description: "Look up an actual route in John Paul Jacob's portfolio and return its title, link, publication status, and summary. Use this when a visitor asks where a section is or what is currently on it, including when the requested section might not exist.",
   inputSchema: sectionInputSchema,
   execute: async ({ section }) => lookupPortfolioSection(section),
 });

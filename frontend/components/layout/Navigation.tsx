@@ -1,23 +1,14 @@
 import Link from "next/link";
-
-const navigationItems = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "AI Guide", href: "/chat" },
-  { label: "Experience", href: "/experience" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import { profile } from "@/lib/portfolio";
 
 export default function Navigation() {
   return (
     <nav className="site-nav" aria-label="Main navigation">
       <ul>
-        {navigationItems.map((item) => (
-          <li key={item.href}>
-            <Link href={item.href}>{item.label}</Link>
-          </li>
-        ))}
+        <li><Link href="/#work">Work</Link></li>
+        <li><Link href="/about">About</Link></li>
+        <li><Link href="/chat">AI Guide</Link></li>
+        <li><a className="nav-connect" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   );
