@@ -50,12 +50,36 @@ describe("ChatMessage", () => {
     expect(within(alert).getByRole("link", { name: /browse the projects page/i })).toHaveAttribute("href", "/projects");
   });
 
-  it("keeps internal reasoning out of the visible transcript", () => {
+  it("keeps unsupported SDK parts out of the visible transcript", () => {
     render(<ChatMessage active={false} message={assistant([
       { type: "reasoning", text: "Internal reasoning" },
+      { type: "reasoning-file", mediaType: "image/png", url: "https://example.com/reasoning.png" },
+      { type: "file", mediaType: "text/plain", url: "https://example.com/file.txt" },
+      { type: "source-url", sourceId: "source-1", url: "https://example.com", title: "Hidden source" },
+      { type: "source-document", sourceId: "source-2", mediaType: "text/plain", title: "Hidden document" },
+      { type: "custom", kind: "provider.example" },
+      { type: "dynamic-tool", toolName: "other", toolCallId: "other-1", state: "input-available", input: {} },
+      { type: "data-example", data: { value: "internal" } },
+      { type: "step-start" },
       { type: "text", text: "Published answer" },
     ])} />);
-    expect(screen.getByText("Published answer")).toBeVisible();
+    expect(screen.getByRole("article")).toHaveTextContent(/^Portfolio guidePublished answer$/);
     expect(screen.queryByText("Internal reasoning")).not.toBeInTheDocument();
+  });
+
+  it("updates the section card as the tool streams, checks, and returns", () => {
+    const part = { type: "tool-getPortfolioSection", toolCallId: "lookup-1" } as const;
+    const { rerender } = render(<ChatMessage active message={assistant([
+      { ...part, state: "input-streaming", input: {} },
+    ])} />);
+    expect(within(screen.getByRole("status")).getByText(/preparing the section request/i)).toBeVisible();
+    rerender(<ChatMessage active message={assistant([
+      { ...part, state: "input-available", input: { section: "projects" } },
+    ])} />);
+    expect(within(screen.getByRole("status")).getByText("projects")).toBeVisible();
+    rerender(<ChatMessage active={false} message={assistant([
+      { ...part, state: "output-available", input: { section: "projects" }, output: lookupPortfolioSection("projects") },
+    ])} />);
+    expect(screen.getByRole("link", { name: "Open Projects" })).toHaveAttribute("href", "/projects");
   });
 });
