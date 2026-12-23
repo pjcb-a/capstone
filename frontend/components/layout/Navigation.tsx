@@ -7,6 +7,7 @@ export default function Navigation() {
       <ul>
         <li><Link href="/#work">Work</Link></li>
         <li><Link href="/about">About</Link></li>
+        <li><Link href="/contact">Contact</Link></li>
         <li><Link href="/chat">AI Guide</Link></li>
         {/* The lab serves a standalone HTML document. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

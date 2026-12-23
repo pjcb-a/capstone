@@ -19,6 +19,8 @@ npm run dev
 
 Open `http://localhost:3000/chat`. The health page uses a public sample JSON endpoint by default; `HEALTH_CHECK_URL` can override it. `.env.local` is ignored by Git.
 
+For the contact form, configure `FORMSPREE_FORM_ID` as described in [the contact feature guide](CONTACT-FEATURE.md).
+
 The guide streams Claude text and typed tool parts through the AI SDK, keeps partial replies after Stop, and saves completed tool cards with the conversation in this browser's local storage. The route validates text-only conversation context sent to Claude; client-supplied tool parts are never trusted as tool results.
 
 ## FE-07 tool contract
