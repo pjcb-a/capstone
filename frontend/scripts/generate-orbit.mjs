@@ -1,4 +1,5 @@
-import { writeFile } from "node:fs/promises";
+import sharp from "sharp";
+import { fileURLToPath } from "node:url";
 
 // Generate the portfolio's decorative knot as a self-contained SVG.
 const add = (a, b) => a.map((v, i) => v + b[i]);
@@ -61,5 +62,7 @@ const polygons = faces.sort((a, b) => a.depth - b.depth).map(face => {
   }).join(" ");
   return `<polygon points="${points}" fill="${face.color}" stroke="${face.color}" stroke-width=".55" stroke-linejoin="round"/>`;
 }).join("");
-await writeFile(new URL("../public/portfolio-orbit.svg", import.meta.url),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380">${polygons}</svg>`);
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 520 380">${polygons}</svg>`;
+await sharp(Buffer.from(svg))
+  .webp({ quality: 92, alphaQuality: 100, effort: 6 })
+  .toFile(fileURLToPath(new URL("../public/portfolio-orbit.webp", import.meta.url)));

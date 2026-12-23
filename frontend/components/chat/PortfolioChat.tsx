@@ -223,7 +223,7 @@ export default function PortfolioChat() {
         </div>
 
         <div className="chat-transcript-wrap">
-          <div className="chat-transcript" ref={scrollRef} onScroll={updateScrollPin} aria-label="Chat conversation" aria-live="off">
+          <div className="chat-transcript" ref={scrollRef} onScroll={updateScrollPin} role="region" aria-label="Chat conversation" aria-live="off" tabIndex={0}>
             {messages.length === 0 && (
               <div className="chat-empty">
                 <span className="chat-empty-icon" aria-hidden="true">✦</span>
