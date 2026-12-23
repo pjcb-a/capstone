@@ -11,6 +11,12 @@ for (const width of [375, 1280]) {
       if (route === "/" && width === 375) {
         await page.locator(".mobile-navigation summary").click();
       }
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const finiteAnimations = document.getAnimations().filter(animation =>
+          Number.isFinite(animation.effect?.getComputedTiming().endTime));
+        await Promise.all(finiteAnimations.map(animation => animation.finished.catch(() => undefined)));
+      });
       await page.evaluate(axe.source);
       const violations = await page.evaluate(async () => {
         const checker = (window as unknown as { axe: typeof axe }).axe;
