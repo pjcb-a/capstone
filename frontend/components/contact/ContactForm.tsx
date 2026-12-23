@@ -5,7 +5,7 @@ import { validateContact, type ContactErrors, type ContactMessage } from "@/lib/
 import styles from "@/components/portfolio/PortfolioHome.module.css";
 
 const fields = ["name", "email", "message"] as const;
-const inputClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] aria-invalid:border-[var(--error)] disabled:opacity-60";
+const inputClass = "w-full min-w-0 rounded-xl border border-[var(--control-border)] bg-[var(--surface)] px-4 py-3 text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] aria-invalid:border-[var(--error)] disabled:opacity-60";
 
 export default function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});

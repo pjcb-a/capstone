@@ -8,12 +8,13 @@ export default function OrbitArtwork() {
       <span className={styles.cornerBottom} />
       <div className={styles.orbitFloat}>
         <Image
-          src="/portfolio-orbit.svg"
+          src="/portfolio-orbit.webp"
           alt=""
-          width={520}
-          height={380}
+          width={1040}
+          height={760}
+          sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1152px) 45vw, 520px"
+          quality={85}
           className={styles.orbitSvg}
-          unoptimized
           preload
         />
       </div>

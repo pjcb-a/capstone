@@ -36,7 +36,7 @@
   color: var(--ink);
   font-size: clamp(4.1rem, 8.4vw, 7.5rem);
   font-weight: 680;
-  letter-spacing: -0.085em;
+  letter-spacing: -0.065em;
   line-height: 0.91;
 }
 .period { color: #739a32; }
@@ -53,7 +53,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-size: 0.92rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
   font-weight: 650;
   text-decoration: none;
 }
@@ -64,6 +65,7 @@
   border-radius: 100px;
   background: var(--ink);
   color: white;
+  cursor: pointer;
   transition: background 180ms ease, transform 180ms ease;
 }
 .primaryAction span { color: var(--lime); font-size: 1.1rem; transition: transform 180ms ease; }
@@ -101,8 +103,9 @@
 .cornerBottom { bottom: 16px; right: 16px; border-bottom: 1px solid #a1b286; border-right: 1px solid #a1b286; }
 
 .work { border-top: 1px solid var(--border); padding-top: clamp(1.7rem, 3vw, 2.5rem); scroll-margin-top: 1.5rem; }
-.workHeading { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 1.3rem; }
+.workHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.3rem; }
 .workHeading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.06em; font-weight: 670; }
+.allProjects { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; color: var(--accent); font-weight: 650; text-underline-offset: 0.2em; }
 .projectGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.85rem, 2vw, 1.5rem); }
 .projectCard {
   display: block;
@@ -127,7 +130,7 @@
 .cardTitle h3 { margin: 0; font-size: 1.3rem; font-weight: 670; line-height: 1.2; letter-spacing: -0.045em; }
 .cardArrow { color: var(--subtle); font-size: 1.15rem; transition: transform 180ms ease, color 180ms ease; }
 .projectCard:hover .cardArrow { color: var(--ink); transform: translate(3px, -3px); }
-.cardContent p { margin: 0.35rem 0 0; color: var(--subtle); font-size: 0.92rem; line-height: 1.45; }
+.cardContent p { margin: 0.35rem 0 0; color: var(--subtle); font-size: 1rem; line-height: 1.55; }
 
 .listPage, .simplePage, .detailPage { padding-block: 1rem 2rem; }
 .listPage h1, .simplePage h1, .detailHeading h1 {
@@ -140,7 +143,7 @@
 .simplePage { max-width: 44rem; min-height: 45vh; }
 .simplePage h1, .detailHeading h1 { margin-bottom: 0; }
 .detailPage { max-width: 52rem; margin-inline: auto; }
-.backLink { color: var(--muted); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.backLink { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .backLink:hover { color: var(--foreground); }
 .detailHeading { margin-block: 2.2rem; }
 .detailPage .projectArt { border-radius: 1.1rem; }
@@ -151,6 +154,7 @@
 @media (max-width: 800px) {
   .hero { gap: 1.75rem; }
   .hero h1 { font-size: clamp(3.6rem, 8.4vw, 5.7rem); }
+  .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; gap: 1.8rem; padding: 0.75rem 0 2.7rem; }

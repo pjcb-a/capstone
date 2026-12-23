@@ -23,7 +23,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
   return (
     <article className={styles.detailPage}>
-      <Link className={styles.backLink} href="/#work">← Back to projects</Link>
+      <Link className={styles.backLink} href="/projects">← Back to projects</Link>
       <div className={styles.detailHeading}>
         <p className={styles.eyebrow}>{project.category} · In development</p>
         <h1>{project.name}</h1>

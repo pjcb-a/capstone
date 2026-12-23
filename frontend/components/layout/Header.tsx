@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navigation from "./Navigation";
+import MobileNavigation from "./MobileNavigation";
 
 export default function Header() {
   return (
@@ -8,7 +9,8 @@ export default function Header() {
         <Link className="brand" href="/" aria-label="John Paul Jacob, homepage">
           JPJ<span>.</span>
         </Link>
-        <Navigation />
+        <div className="desktop-navigation"><Navigation /></div>
+        <MobileNavigation />
       </div>
     </header>
   );
