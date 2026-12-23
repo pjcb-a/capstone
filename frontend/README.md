@@ -2,6 +2,12 @@
 
 Next.js App Router frontend for the Frontend AI Engineering capstone. The streaming portfolio guide is at `/chat`; its route handler is at `/api/chat`.
 
+## FE-AA1 · Buttons with a Brain
+
+Open the [live Motion Lab](https://buttons-with-a-brain.idealnote262144.chatgpt.site) or visit `/motion-lab` locally. The live site is private to the owner. The playground includes forced success, error, and random outcomes, keyboard feedback, and reduced-motion support.
+
+See [the demo README](motion-lab/README.md) for motion timings and reuse instructions. Run the controller tests with `node --test tests/state-button.test.mjs`.
+
 ## Run locally
 
 Requires Node.js 20.9 or newer and an Anthropic API key. Copy `.env.example` to `.env.local`, then set `ANTHROPIC_API_KEY` to your key. The key is read only by the server route. Do not use a `NEXT_PUBLIC_` prefix.

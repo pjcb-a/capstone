@@ -11,6 +11,8 @@ lerna-debug.log*
 
 node_modules
 dist
+!frontend/motion-lab/dist/
+!frontend/motion-lab/dist/**
 dist-ssr
 *.local
 

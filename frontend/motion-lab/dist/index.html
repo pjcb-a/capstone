@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <meta name="description" content="An interactive study of accessible button motion and state transitions.">
+    <title>Buttons with a Brain · Motion Lab</title>
+    <link rel="stylesheet" href="./lab.css">
+    <script type="module" src="./lab.js"></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 16h4l3-9 4 12 3-9h4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Z"/><path d="m10.1 13.9 5.1-5.1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></symbol>
+      <symbol id="i-random" viewBox="0 0 24 24"><path d="M3 7h3c5 0 6 10 11 10h4m-4-4 4 4-4 4M3 17h3c5 0 6-10 11-10h4m-4-4 4 4-4 4"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 13 10-6 1-3 6L5 3Z"/><path d="m13 15 3 5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="39 18"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#playground" aria-label="Motion Lab, go to playground">
+          <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+          <span>Motion Lab<span class="brand-period">.</span></span>
+        </a>
+        <nav aria-label="Page navigation">
+          <a href="#playground" aria-current="location">Playground</a>
+          <a href="#state-guide">State guide</a>
+          <a href="#motion-notes">Motion notes</a>
+        </nav>
+        <span class="header-tag">FE-AA1</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Interaction study <span class="eyebrow-divider"></span> Week 06</div>
+        <h1 id="page-title">Buttons with a brain<span>.</span></h1>
+        <p>Explore how motion turns a simple action into clear, continuous feedback.</p>
+      </section>
+
+      <section id="playground" class="playground" aria-label="Button playground">
+        <div class="stage">
+          <div class="stage-header">
+            <div class="stage-heading"><span class="live-dot"></span> Live playground</div>
+            <span class="stage-tag">Send message</span>
+          </div>
+          <div class="stage-center">
+            <svg class="orbit-art" viewBox="0 0 700 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#a6be7e" stroke-width="1">
+                <g opacity=".17" transform="rotate(-12 350 120)">
+                  <ellipse cx="350" cy="120" rx="252" ry="67"/>
+                  <ellipse cx="350" cy="120" rx="215" ry="55"/>
+                  <ellipse cx="350" cy="120" rx="178" ry="43"/>
+                </g>
+                <path opacity=".23" d="M71 66h12m-6-6v12m541 106h12m-6-6v12"/>
+                <path opacity=".15" d="M111 193h8m-4-4v8m472-151h8m-4-4v8"/>
+              </g>
+              <g fill="#a6c77a" opacity=".6"><circle cx="148" cy="165" r="2.5"/><circle cx="549" cy="71" r="2.5"/></g>
+            </svg>
+            <button class="state-button" type="button" data-phase="idle" data-engaged="false" aria-label="Send message">
+              <span class="button-tone tone-loading" aria-hidden="true"></span>
+              <span class="button-tone tone-success" aria-hidden="true"></span>
+              <span class="button-tone tone-error" aria-hidden="true"></span>
+              <span class="button-highlight" aria-hidden="true"></span>
+              <span class="button-face" aria-hidden="true">
+                <span class="button-content content-idle"><svg class="icon"><use href="#i-send"/></svg>Send message</span>
+                <span class="button-content content-loading"><svg class="icon spinner"><use href="#i-loader"/></svg>Sending…</span>
+                <span class="button-content content-success"><svg class="icon"><use href="#i-check"/></svg>Message sent</span>
+                <span class="button-content content-error"><svg class="icon"><use href="#i-retry"/></svg>Retry message</span>
+              </span>
+            </button>
+          </div>
+          <div class="stage-footer">
+            <div class="current-state" data-current="idle">
+              <span class="state-caption">Current state</span>
+              <span class="state-badge" aria-hidden="true">
+                <span class="badge-label badge-idle"><i></i>Idle</span>
+                <span class="badge-label badge-engaged"><i></i>Hover / focus</span>
+                <span class="badge-label badge-loading"><i></i>Loading</span>
+                <span class="badge-label badge-success"><i></i>Success</span>
+                <span class="badge-label badge-error"><i></i>Error</span>
+              </span>
+              <span class="sr-only state-announcement" role="status" aria-live="polite" aria-atomic="true">Ready to send.</span>
+            </div>
+            <button class="reset-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+          </div>
+        </div>
+
+        <aside class="controls" aria-labelledby="controls-title">
+          <div class="controls-heading">
+            <span class="section-kicker">Test controls</span>
+            <h2 id="controls-title">Run an outcome</h2>
+            <p>Choose a result to test the button’s response.</p>
+          </div>
+          <div class="control-list">
+            <button class="outcome-control" type="button" data-outcome="success">
+              <span class="control-icon success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span><strong>Success</strong><small>Simulate a sent message</small></span>
+            </button>
+            <button class="outcome-control" type="button" data-outcome="error">
+              <span class="control-icon error-icon"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg></span>
+              <span><strong>Error</strong><small>Simulate a failed send</small></span>
+            </button>
+            <button class="outcome-control" type="button" data-outcome="random">
+              <span class="control-icon random-icon"><svg class="icon" aria-hidden="true"><use href="#i-random"/></svg></span>
+              <span><strong>Random</strong><small>80% success · 20% error</small></span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="state-guide" class="guide" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">Reference</span><h2 id="guide-title">State guide</h2></div>
+          <p>The active state is highlighted as you interact.</p>
+        </div>
+        <div class="state-grid">
+          <article class="state-card" data-card-state="idle" data-active="true">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+            <h3>Idle</h3><p>Ready for an action.</p>
+          </article>
+          <article class="state-card" data-card-state="engaged" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg></span>
+            <h3>Hover / focus</h3><p>Signals interactivity.</p>
+          </article>
+          <article class="state-card" data-card-state="loading" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Loading</h3><p>Shows work in progress.</p>
+          </article>
+          <article class="state-card" data-card-state="success" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h3>Success</h3><p>Confirms completion.</p>
+          </article>
+          <article class="state-card" data-card-state="error" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg></span>
+            <h3>Error</h3><p>Offers a retry.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="motion-notes" class="notes" aria-labelledby="notes-title">
+        <div class="section-heading"><div><span class="section-kicker">Design rationale</span><h2 id="notes-title">Motion notes</h2></div></div>
+        <div class="notes-grid">
+          <article><span class="timing">120 ms</span><h3>Press</h3><p>A quick ease-out makes the press feel immediate and lets the button recover smoothly.</p></article>
+          <article><span class="timing">180 ms</span><h3>Feedback</h3><p>Hover and focus use a short fade to confirm interactivity without distracting from the action.</p></article>
+          <article><span class="timing">260 ms</span><h3>State change</h3><p>A soft deceleration, <code>cubic-bezier(.2, .8, .2, 1)</code>, brings labels into place. Transform and opacity keep transitions interruptible.</p></article>
+        </div>
+        <p class="reduced-note">Reduced motion removes movement and spinning while preserving labels, colors, and focus feedback.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Motion Lab</span><span>Frontend AI Engineering · FE-AA1</span></footer>
+  </body>
+</html>

@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <meta name="description" content="An interactive study of accessible button motion and state transitions.">
+    <title>Buttons with a Brain · Motion Lab</title>
+    <style>
+:root {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --surface: #fffefa;
+  --ink: #20251e;
+  --muted: #5e655b;
+  --line: #dedfd5;
+  --lime: #c6f45b;
+  --olive: #526e29;
+  --stage: #222820;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 4px;
+}
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.header-inner, .page, .site-footer {
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--lime);
+}
+.brand-mark .icon { width: 23px; height: 23px; stroke-width: 2.3; }
+.brand-period, h1 span { color: #71932e; }
+nav { display: flex; align-items: center; gap: 25px; margin-left: auto; }
+nav a {
+  position: relative;
+  padding-block: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--olive);
+  opacity: 0;
+  transform: scaleX(.55);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+nav a:hover, nav a[aria-current] { color: var(--ink); }
+nav a:hover::after, nav a[aria-current]::after { opacity: 1; transform: scaleX(1); }
+.header-tag {
+  padding: 6px 10px;
+  border: 1px solid #cbd0c0;
+  border-radius: 7px;
+  color: var(--muted);
+  font: 600 12px/1.2 var(--mono);
+}
+.intro { padding: 46px 0 30px; }
+.eyebrow, .section-kicker, .state-caption, .stage-tag, .stage-heading, .timing {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--olive);
+  font-size: 12px;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.eyebrow-line { width: 25px; height: 3px; border-radius: 3px; background: #779b33; }
+.eyebrow-divider { width: 4px; height: 4px; border-radius: 50%; background: #8b9484; }
+h1, h2, h3, p { margin: 0; }
+h1 {
+  margin-top: 10px;
+  font-size: clamp(43px, 6.2vw, 76px);
+  font-weight: 730;
+  line-height: 1.02;
+  letter-spacing: -.075em;
+}
+.intro p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.6vw, 20px);
+  letter-spacing: -.025em;
+}
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(270px, .9fr);
+  gap: 16px;
+  align-items: stretch;
+  scroll-margin-top: 16px;
+}
+.stage {
+  min-width: 0;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f3f5e9;
+  border: 1px solid #364032;
+  border-radius: 20px;
+  background-color: var(--stage);
+  background-image:
+    radial-gradient(ellipse at 50% 52%, #46552c80, transparent 62%),
+    linear-gradient(#c2d4a410 1px, transparent 1px),
+    linear-gradient(90deg, #c2d4a410 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+.stage-header, .stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 22px;
+}
+.stage-header { padding-top: 19px; }
+.stage-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e3e9d6;
+  font-size: 13px;
+  letter-spacing: .015em;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px #c6f45b20;
+}
+.stage-tag {
+  padding: 5px 9px;
+  color: #d0d9c1;
+  border: 1px solid #59634e;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.stage-center {
+  position: relative;
+  flex: 1;
+  min-height: 218px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.orbit-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.state-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(224px, calc(100% - 32px));
+  min-height: 58px;
+  padding: 0;
+  border: 1px solid #d9ff82;
+  border-radius: 16px;
+  background: var(--lime);
+  color: #202819;
+  box-shadow: 0 5px 0 #769833, 0 10px 26px #11180e60;
+  transform: translateY(0) scale(1);
+  transition: transform 180ms var(--ease);
+  isolation: isolate;
+}
+.state-button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--lime);
+  border-radius: 21px;
+  opacity: 0;
+  transform: scale(.96);
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+.state-button:focus-visible { outline: none; }
+.state-button:focus-visible::after { opacity: 1; transform: scale(1); }
+.state-button:not([aria-disabled="true"]):hover { transform: translateY(-2px) scale(1.015); }
+.state-button:not([aria-disabled="true"]):active { transform: translateY(3px) scale(.975); transition-duration: 120ms; }
+.state-button[aria-disabled="true"] { cursor: progress; }
+.button-tone, .button-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease);
+}
+.tone-loading { background: #b7d884; }
+.tone-success { background: #8de3a5; }
+.tone-error { background: #ffad99; }
+.state-button[data-phase="loading"] .tone-loading,
+.state-button[data-phase="success"] .tone-success,
+.state-button[data-phase="error"] .tone-error { opacity: 1; }
+.button-highlight {
+  background: #ffffff38;
+  transition-duration: 180ms;
+}
+.state-button[data-engaged="true"] .button-highlight { opacity: 1; }
+.button-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 56px;
+}
+.button-content {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(7px) scale(.96);
+  transition: opacity 180ms var(--ease), transform 260ms var(--ease);
+}
+.button-content .icon { width: 21px; height: 21px; stroke-width: 2; }
+.state-button[data-phase="idle"] .content-idle,
+.state-button[data-phase="loading"] .content-loading,
+.state-button[data-phase="success"] .content-success,
+.state-button[data-phase="error"] .content-error {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.spinner { animation: spin 750ms linear infinite; }
+.state-button[data-phase="error"] .button-face { animation: shake 300ms var(--ease); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  55% { transform: translateX(4px); }
+  78% { transform: translateX(-2px); }
+}
+.stage-footer {
+  min-height: 61px;
+  border-top: 1px solid #bdcba32b;
+}
+.current-state { display: flex; align-items: center; gap: 12px; }
+.state-caption {
+  color: #c1cbb5;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+.state-badge {
+  display: grid;
+  padding: 5px 10px;
+  border: 1px solid #647157;
+  border-radius: 100px;
+  background: #303b29;
+}
+.badge-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #eaf2de;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms var(--ease), transform 260ms var(--ease);
+}
+.badge-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.badge-error i { background: #ffad99; }
+.badge-success i { background: #8de3a5; }
+.current-state[data-current="idle"] .badge-idle,
+.current-state[data-current="engaged"] .badge-engaged,
+.current-state[data-current="loading"] .badge-loading,
+.current-state[data-current="success"] .badge-success,
+.current-state[data-current="error"] .badge-error { opacity: 1; transform: translateY(0); }
+.reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0 8px 8px;
+  border: 0;
+  background: transparent;
+  color: #d8e1cb;
+  font-size: 14px;
+  font-weight: 600;
+}
+.reset-button .icon { width: 16px; height: 16px; transition: transform 180ms var(--ease); }
+.reset-button:hover .icon { transform: rotate(-35deg); }
+.reset-button:focus-visible { outline-color: var(--lime); border-radius: 4px; }
+.controls {
+  padding: 21px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.section-kicker {
+  display: block;
+  color: var(--olive);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.controls h2, .section-heading h2 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+.controls h2 { margin-top: 5px; }
+.controls-heading p, .section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.controls-heading p { margin-top: 6px; }
+.control-list { display: grid; gap: 8px; margin-top: 16px; }
+.outcome-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 62px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: transform 120ms var(--ease);
+}
+.outcome-control::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #94a77d;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease);
+}
+.outcome-control:hover { transform: translateY(-1px); }
+.outcome-control:hover::after { opacity: 1; }
+.outcome-control:active { transform: translateY(1px) scale(.985); }
+.control-icon, .card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.success-icon { background: #d9efdb; color: #286341; }
+.error-icon { background: #f9dfd7; color: #9a4031; }
+.random-icon { background: #e4e9d5; color: #536b30; }
+.outcome-control strong, .outcome-control small { display: block; }
+.outcome-control strong { font-size: 15px; line-height: 1.25; }
+.outcome-control small { margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.guide, .notes { margin-top: 34px; scroll-margin-top: 18px; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+.section-heading h2 { margin-top: 4px; }
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.state-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 125px;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.state-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid #8ba54a;
+  border-radius: inherit;
+  background: #edf4db;
+  opacity: 0;
+  transition: opacity 180ms var(--ease);
+}
+.state-card[data-active="true"]::before { opacity: 1; }
+.card-icon { width: 32px; height: 32px; border-radius: 9px; background: #e7eadf; color: #4c5a3b; }
+.card-icon .icon { width: 18px; height: 18px; }
+.state-card[data-card-state="success"] .card-icon { background: #d9efdb; color: #286341; }
+.state-card[data-card-state="error"] .card-icon { background: #f9dfd7; color: #9a4031; }
+.state-card h3 { margin-top: 8px; font-size: 16px; line-height: 1.25; letter-spacing: -.025em; }
+.state-card p { margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.notes { padding-top: 24px; border-top: 1px solid var(--line); }
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.notes-grid article { padding: 17px; }
+.notes-grid article + article { border-left: 1px solid var(--line); }
+.timing { color: var(--olive); font-size: 13px; }
+.notes-grid h3 { margin-top: 2px; font-size: 17px; letter-spacing: -.03em; }
+.notes-grid p, .reduced-note { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+.reduced-note { margin-top: 12px; }
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-block: 18px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .playground { grid-template-columns: minmax(0, 1.65fr) minmax(240px, .85fr); }
+  .controls { padding: 16px; }
+  .state-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .header-inner, .page, .site-footer { width: calc(100% - 32px); }
+  .header-inner { min-height: 0; padding-block: 12px 8px; flex-wrap: wrap; gap: 6px 12px; }
+  .wordmark { font-size: 21px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .header-tag { margin-left: auto; }
+  nav { order: 3; width: 100%; margin-left: 0; gap: 22px; }
+  nav a { font-size: 13px; }
+  .intro { padding: 30px 0 22px; }
+  .playground { grid-template-columns: 1fr; gap: 12px; }
+  .stage { min-height: 300px; border-radius: 16px; }
+  .stage-header, .stage-footer { padding-inline: 15px; }
+  .stage-center { min-height: 175px; }
+  .stage-footer { min-height: 55px; }
+  .controls { border-radius: 16px; }
+  .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .state-card { min-height: 110px; }
+  .section-heading { display: block; }
+  .section-heading p { margin-top: 4px; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .notes-grid article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .site-footer { flex-wrap: wrap; }
+}
+@media (max-width: 380px) {
+  .state-caption { font-size: 11px; }
+  .current-state { gap: 7px; }
+  .stage-heading { font-size: 12px; }
+  .stage-tag { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .state-button, .state-button:hover, .state-button:active,
+  .outcome-control:hover, .outcome-control:active,
+  .reset-button:hover .icon, .state-button:focus-visible::after { transform: none; }
+}
+
+</style>
+
+  </head>
+  <body>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 16h4l3-9 4 12 3-9h4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Z"/><path d="m10.1 13.9 5.1-5.1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></symbol>
+      <symbol id="i-random" viewBox="0 0 24 24"><path d="M3 7h3c5 0 6 10 11 10h4m-4-4 4 4-4 4M3 17h3c5 0 6-10 11-10h4m-4-4 4 4-4 4"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 13 10-6 1-3 6L5 3Z"/><path d="m13 15 3 5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="39 18"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#playground" aria-label="Motion Lab, go to playground">
+          <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+          <span>Motion Lab<span class="brand-period">.</span></span>
+        </a>
+        <nav aria-label="Page navigation">
+          <a href="#playground" aria-current="location">Playground</a>
+          <a href="#state-guide">State guide</a>
+          <a href="#motion-notes">Motion notes</a>
+        </nav>
+        <span class="header-tag">FE-AA1</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Interaction study <span class="eyebrow-divider"></span> Week 06</div>
+        <h1 id="page-title">Buttons with a brain<span>.</span></h1>
+        <p>Explore how motion turns a simple action into clear, continuous feedback.</p>
+      </section>
+
+      <section id="playground" class="playground" aria-label="Button playground">
+        <div class="stage">
+          <div class="stage-header">
+            <div class="stage-heading"><span class="live-dot"></span> Live playground</div>
+            <span class="stage-tag">Send message</span>
+          </div>
+          <div class="stage-center">
+            <svg class="orbit-art" viewBox="0 0 700 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#a6be7e" stroke-width="1">
+                <g opacity=".17" transform="rotate(-12 350 120)">
+                  <ellipse cx="350" cy="120" rx="252" ry="67"/>
+                  <ellipse cx="350" cy="120" rx="215" ry="55"/>
+                  <ellipse cx="350" cy="120" rx="178" ry="43"/>
+                </g>
+                <path opacity=".23" d="M71 66h12m-6-6v12m541 106h12m-6-6v12"/>
+                <path opacity=".15" d="M111 193h8m-4-4v8m472-151h8m-4-4v8"/>
+              </g>
+              <g fill="#a6c77a" opacity=".6"><circle cx="148" cy="165" r="2.5"/><circle cx="549" cy="71" r="2.5"/></g>
+            </svg>
+            <button class="state-button" type="button" data-phase="idle" data-engaged="false" aria-label="Send message">
+              <span class="button-tone tone-loading" aria-hidden="true"></span>
+              <span class="button-tone tone-success" aria-hidden="true"></span>
+              <span class="button-tone tone-error" aria-hidden="true"></span>
+              <span class="button-highlight" aria-hidden="true"></span>
+              <span class="button-face" aria-hidden="true">
+                <span class="button-content content-idle"><svg class="icon"><use href="#i-send"/></svg>Send message</span>
+                <span class="button-content content-loading"><svg class="icon spinner"><use href="#i-loader"/></svg>Sending…</span>
+                <span class="button-content content-success"><svg class="icon"><use href="#i-check"/></svg>Message sent</span>
+                <span class="button-content content-error"><svg class="icon"><use href="#i-retry"/></svg>Retry message</span>
+              </span>
+            </button>
+          </div>
+          <div class="stage-footer">
+            <div class="current-state" data-current="idle">
+              <span class="state-caption">Current state</span>
+              <span class="state-badge" aria-hidden="true">
+                <span class="badge-label badge-idle"><i></i>Idle</span>
+                <span class="badge-label badge-engaged"><i></i>Hover / focus</span>
+                <span class="badge-label badge-loading"><i></i>Loading</span>
+                <span class="badge-label badge-success"><i></i>Success</span>
+                <span class="badge-label badge-error"><i></i>Error</span>
+              </span>
+              <span class="sr-only state-announcement" role="status" aria-live="polite" aria-atomic="true">Ready to send.</span>
+            </div>
+            <button class="reset-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+          </div>
+        </div>
+
+        <aside class="controls" aria-labelledby="controls-title">
+          <div class="controls-heading">
+            <span class="section-kicker">Test controls</span>
+            <h2 id="controls-title">Run an outcome</h2>
+            <p>Choose a result to test the button’s response.</p>
+          </div>
+          <div class="control-list">
+            <button class="outcome-control" type="button" data-outcome="success">
+              <span class="control-icon success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span><strong>Success</strong><small>Simulate a sent message</small></span>
+            </button>
+            <button class="outcome-control" type="button" data-outcome="error">
+              <span class="control-icon error-icon"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg></span>
+              <span><strong>Error</strong><small>Simulate a failed send</small></span>
+            </button>
+            <button class="outcome-control" type="button" data-outcome="random">
+              <span class="control-icon random-icon"><svg class="icon" aria-hidden="true"><use href="#i-random"/></svg></span>
+              <span><strong>Random</strong><small>80% success · 20% error</small></span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="state-guide" class="guide" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">Reference</span><h2 id="guide-title">State guide</h2></div>
+          <p>The active state is highlighted as you interact.</p>
+        </div>
+        <div class="state-grid">
+          <article class="state-card" data-card-state="idle" data-active="true">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+            <h3>Idle</h3><p>Ready for an action.</p>
+          </article>
+          <article class="state-card" data-card-state="engaged" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg></span>
+            <h3>Hover / focus</h3><p>Signals interactivity.</p>
+          </article>
+          <article class="state-card" data-card-state="loading" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Loading</h3><p>Shows work in progress.</p>
+          </article>
+          <article class="state-card" data-card-state="success" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h3>Success</h3><p>Confirms completion.</p>
+          </article>
+          <article class="state-card" data-card-state="error" data-active="false">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg></span>
+            <h3>Error</h3><p>Offers a retry.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="motion-notes" class="notes" aria-labelledby="notes-title">
+        <div class="section-heading"><div><span class="section-kicker">Design rationale</span><h2 id="notes-title">Motion notes</h2></div></div>
+        <div class="notes-grid">
+          <article><span class="timing">120 ms</span><h3>Press</h3><p>A quick ease-out makes the press feel immediate and lets the button recover smoothly.</p></article>
+          <article><span class="timing">180 ms</span><h3>Feedback</h3><p>Hover and focus use a short fade to confirm interactivity without distracting from the action.</p></article>
+          <article><span class="timing">260 ms</span><h3>State change</h3><p>A soft deceleration, <code>cubic-bezier(.2, .8, .2, 1)</code>, brings labels into place. Transform and opacity keep transitions interruptible.</p></article>
+        </div>
+        <p class="reduced-note">Reduced motion removes movement and spinning while preserving labels, colors, and focus feedback.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Motion Lab</span><span>Frontend AI Engineering · FE-AA1</span></footer>
+  <script>
+/**
+ * Controls the lifecycle of a button with stacked, CSS-animated phase labels.
+ * The supplied task receives an outcome and an AbortSignal.
+ */
+class StateButton {
+  constructor(element, task) {
+    this.element = element;
+    this.task = task;
+    this.phase = "idle";
+    this.pointerInside = false;
+    this.keyboardFocus = false;
+    this.generation = 0;
+    this.returnTimer = undefined;
+    this.request = undefined;
+    this.listeners = new AbortController();
+    const options = { signal: this.listeners.signal };
+
+    element.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") this.pointerInside = true;
+      this.updateInteraction();
+    }, options);
+    element.addEventListener("pointerleave", () => {
+      this.pointerInside = false;
+      this.updateInteraction();
+    }, options);
+    element.addEventListener("focus", () => {
+      this.keyboardFocus = element.matches(":focus-visible");
+      this.updateInteraction();
+    }, options);
+    element.addEventListener("blur", () => {
+      this.keyboardFocus = false;
+      this.updateInteraction();
+    }, options);
+    element.addEventListener("pointerdown", () => {
+      this.keyboardFocus = false;
+      this.updateInteraction();
+    }, options);
+    element.addEventListener("keydown", () => {
+      if (!this.keyboardFocus && element.matches(":focus-visible")) {
+        this.keyboardFocus = true;
+        this.updateInteraction();
+      }
+    }, options);
+    element.addEventListener("click", () => {
+      if (this.phase !== "loading") void this.run();
+    }, options);
+    this.setPhase("idle");
+  }
+
+  get state() {
+    return this.phase === "idle" && (this.pointerInside || this.keyboardFocus)
+      ? "engaged"
+      : this.phase;
+  }
+
+  updateInteraction() {
+    this.element.dataset.engaged = String(this.pointerInside || this.keyboardFocus);
+    this.emit();
+    if (this.phase === "error") this.scheduleReturn();
+  }
+
+  setPhase(phase) {
+    this.phase = phase;
+    this.element.dataset.phase = phase;
+    this.element.setAttribute("aria-disabled", String(phase === "loading"));
+    const labels = {
+      idle: "Send message",
+      loading: "Sending message",
+      success: "Message sent. Send another message",
+      error: "Retry message",
+    };
+    this.element.setAttribute("aria-label", labels[phase]);
+    this.emit();
+  }
+
+  emit() {
+    this.element.dispatchEvent(new CustomEvent("statechange", {
+      bubbles: true,
+      detail: { state: this.state, phase: this.phase },
+    }));
+  }
+
+  scheduleReturn() {
+    clearTimeout(this.returnTimer);
+    if (this.phase === "error" && (this.pointerInside || this.keyboardFocus)) return;
+    const duration = this.phase === "error" ? 5000 : 2200;
+    this.returnTimer = setTimeout(() => this.reset(), duration);
+  }
+
+  async run(outcome = "random") {
+    if (!["random", "success", "error"].includes(outcome)) return;
+    const generation = ++this.generation;
+    clearTimeout(this.returnTimer);
+    this.request?.abort();
+    const request = new AbortController();
+    this.request = request;
+    this.setPhase("loading");
+    try {
+      await this.task(outcome, request.signal);
+      if (generation !== this.generation) return;
+      this.setPhase("success");
+    } catch {
+      if (generation !== this.generation || request.signal.aborted) return;
+      this.setPhase("error");
+    } finally {
+      if (generation === this.generation) {
+        this.request = undefined;
+        if (this.phase === "success" || this.phase === "error") this.scheduleReturn();
+      }
+    }
+  }
+
+  reset() {
+    ++this.generation;
+    clearTimeout(this.returnTimer);
+    this.request?.abort();
+    this.request = undefined;
+    this.setPhase("idle");
+  }
+
+  destroy() {
+    this.reset();
+    this.listeners.abort();
+  }
+}
+
+
+
+const button = document.querySelector(".state-button");
+const current = document.querySelector(".current-state");
+const announcement = document.querySelector(".state-announcement");
+const cards = [...document.querySelectorAll("[data-card-state]")];
+let lastPhase = "idle";
+
+document.addEventListener("statechange", (event) => {
+  const { state, phase } = event.detail;
+  current.dataset.current = state;
+  for (const card of cards) card.dataset.active = String(card.dataset.cardState === state);
+  if (phase !== lastPhase) {
+    const messages = {
+      idle: "Ready to send.",
+      loading: "Sending message.",
+      success: "Message sent successfully.",
+      error: "Message failed. You can retry.",
+    };
+    announcement.textContent = messages[phase];
+    lastPhase = phase;
+  }
+});
+
+function fakeSend(outcome, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException("Cancelled", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Cancelled", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      const failed = outcome === "error" || (outcome === "random" && Math.random() < 0.2);
+      if (failed) reject(new Error("Simulated send failure"));
+      else resolve();
+    }, 850 + Math.random() * 650);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+const controller = new StateButton(button, fakeSend);
+document.querySelectorAll("[data-outcome]").forEach((control) => {
+  control.addEventListener("click", () => void controller.run(control.dataset.outcome));
+});
+document.querySelector(".reset-button").addEventListener("click", () => controller.reset());
+
+const navigation = [...document.querySelectorAll("nav a")];
+function updateNavigation() {
+  const target = location.hash || "#playground";
+  for (const link of navigation) {
+    if (link.getAttribute("href") === target) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateNavigation);
+updateNavigation();
+
+</script>
+  </body>
+</html>
