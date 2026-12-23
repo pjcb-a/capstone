@@ -21,10 +21,12 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: externalBaseURL ? undefined : {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
+    command: process.env.CI
+      ? "npm run build && npm run start -- --hostname 127.0.0.1 --port 3100"
+      : "npm run dev -- --hostname 127.0.0.1 --port 3100",
     url: "http://127.0.0.1:3100/chat",
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 240_000,
     env: {
       ANTHROPIC_API_KEY: "",
       ANTHROPIC_BASE_URL: "http://127.0.0.1:9/v1",
