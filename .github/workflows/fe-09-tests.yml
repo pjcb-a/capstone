@@ -1,0 +1,38 @@
+name: FE-09 testing pass
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: FE-09 tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run test:controller
+      - run: npm run test:ci
+      - run: npm run test:e2e
+      - run: npm run build
+      - run: npm run test:evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fe-09-ci-passing
+          path: frontend/test-results/fe-09-ci-passing.png
+          if-no-files-found: error

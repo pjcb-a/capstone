@@ -6,7 +6,7 @@ export const portfolioSections = [
   ...personalProjects.map(project => ({ section: project.slug, title: project.name, href: `/projects/${project.slug}`, summary: project.description, status: "In progress" as const })),
   { section: "experience", title: "Experience", href: "/experience", summary: "A placeholder for roles, skills, and a future timeline.", status: "In progress" },
   { section: "about", title: "About", href: "/about", summary: "An introduction to John Paul Jacob and his personal projects.", status: "Published" },
-  { section: "contact", title: "Contact", href: "/contact", summary: "Connect with John Paul Jacob on LinkedIn or GitHub.", status: "Published" },
+  { section: "contact", title: "Contact", href: "/contact", summary: "Send John Paul Jacob a message or connect on LinkedIn or GitHub.", status: "Published" },
   { section: "ai guide", title: "AI Guide", href: "/chat", summary: "Ask questions about the published portfolio in a live chat.", status: "Published" },
 ] as const;
 
